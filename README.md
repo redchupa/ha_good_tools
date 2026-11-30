@@ -1,5 +1,11 @@
 # Good Tools for Home Assistant
 
+> **안내 — HACS 통합(`ha_good_kit`)으로 이전되었습니다**
+>
+> 이 앱의 모든 50+ 유틸리티 도구와 백엔드 API는 별도 애드온 없이 동작하는 HACS 통합 **[Good Tools Kit (`redchupa/ha_good_kit`)](https://github.com/redchupa/ha_good_kit)**으로 이전되었습니다.
+> 기존 사용자 보호를 위해 이 저장소는 공개(Public) 상태로 유지하지만, 앞으로 추가 기능 업데이트나 패치는 진행하지 않습니다.
+> 신규 설치나 HACS 전환을 원하시면 HACS에서 **Good Tools Kit**을 설치해 주세요.
+
 [English](README.en.md) · **한국어**
 
 [![Open your Home Assistant instance and show the add add-on repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fredchupa%2Fha_good_tools)
