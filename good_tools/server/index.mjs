@@ -4,6 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createApiRouter } from './routes/api.mjs';
+import { createGuard, directAccessMiddleware } from './utils/direct-access.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,15 +17,15 @@ export function createApp(options = {}) {
   const allowLanTools =
     options.allowLanTools ?? (process.env.ALLOW_LAN_TOOLS === 'true');
   const defaultTheme = options.defaultTheme || process.env.DEFAULT_THEME || 'system';
-  const appVersion = options.appVersion || process.env.APP_VERSION || '1.7.0';
+  const appVersion = options.appVersion || process.env.APP_VERSION || '1.8.0';
 
   const app = express();
   app.disable('x-powered-by');
-  if (process.env.INGRESS_ONLY === 'true') {
-    app.use((req, res, next) => {
-      if (req.socket.remoteAddress !== '172.30.32.2') return res.sendStatus(403);
-      next();
-    });
+  if (options.ingressOnly ?? process.env.INGRESS_ONLY === 'true') {
+    // Ingress passes as before. The direct web port needs web_password (HTTP Basic) and
+    // cannot reach HA access or LAN tools; without a password it stays closed.
+    const guard = createGuard(options.webPassword ?? process.env.WEB_PASSWORD ?? '');
+    app.use(directAccessMiddleware(guard));
   }
   app.use(express.json({ limit: '2mb' }));
 

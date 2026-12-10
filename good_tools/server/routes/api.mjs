@@ -54,7 +54,7 @@ export function createApiRouter({
   allowNetworkTools = true,
   allowLanTools = false,
   defaultTheme = 'system',
-  appVersion = '1.7.0',
+  appVersion = '1.8.0',
   createDnsResolver = () => new Resolver({ timeout: 1500, tries: 1 }),
   outbound: customOutbound,
 }) {

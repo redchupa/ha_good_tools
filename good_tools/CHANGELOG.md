@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0
+
+- **네트워크 포트 직접 접속 추가**: 구성 → 네트워크에 `Web interface (Not required for Ingress)` 포트가 생겼습니다(기본 **28133**). 관리자가 아닌 가족 계정이나 다른 기기에서 사이드바 없이 열 수 있습니다.
+- 이 포트는 HA 로그인을 거치지 않으므로 **외부 접속 비밀번호(`web_password`, 8자 이상)** 를 정해야 열립니다. 비워 두면 안내 페이지만 보입니다. 같은 주소에서 10번 틀리면 15분 동안 막습니다.
+- 직접 접속에서는 HA 연동 도구(엔티티 검색·Jinja 실행·휴대폰 알림)와 WoL·포트 점검을 쓸 수 없습니다. 이 기능들은 사이드바에서만 됩니다.
+- **구성 화면 설명 추가**: 모든 구성 항목에 무엇을 넣는지, 예시와 찾는 방법을 한국어·영어로 적었습니다.
+- Added an optional direct web port (default 28133) protected by `web_password`, and descriptions with examples for every option.
+
 ## 1.7.0
 
 - 주요 국가 언어 선택 메뉴를 추가했습니다. 상단 언어 버튼을 눌러 한국어, English, 日本語, 中文 (简体), 繁體中文, Español, Deutsch, Français, Português, Tiếng Việt 중 원하는 언어를 고를 수 있으며, 선택한 언어는 HA 설정(`/data/prefs.json`)에 자동 저장됩니다.

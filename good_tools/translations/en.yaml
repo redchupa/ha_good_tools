@@ -1,0 +1,45 @@
+configuration:
+  ha_user_ids:
+    name: "[Optional] HA user IDs allowed to use HA features"
+    description: >-
+      HA users who may search real entities, run templates and send mobile notifications from the YAML/Jinja tools.
+      Leave empty to turn only these features off; every other tool still works.
+      To find an ID: open the YAML or Jinja tool as that user and the app shows the ID with a copy button, or go to
+      Settings → People → Users (advanced mode) and open the user. Example: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d. One per line.
+  allow_template_eval:
+    name: "[Optional] Allow running Jinja templates"
+    description: >-
+      Lets the users above evaluate templates in HA from the Jinja tool (e.g. {{ states('sensor.temperature') }}).
+      This can read every state in HA, so only turn it on for users you trust. If unsure, leave it off.
+  notify_service:
+    name: "[Optional] Phone notification service for shared notes"
+    description: >-
+      Only needed to send shared notes to a phone. Leave empty to hide the send button.
+      Format: notify.mobile_app_<device> (e.g. notify.mobile_app_pixel_9). Find it in Developer tools → Actions by searching 'mobile_app'.
+  log_level:
+    name: "[Optional] Log detail"
+    description: >-
+      How much the app writes to its log. Keep info normally. Use debug only while troubleshooting; warning or error for fewer lines.
+  allow_network_tools:
+    name: "[Optional] Internet lookup tools"
+    description: >-
+      Tools where the app fetches from the internet for you: unshorten links, public IP/DNS lookup, page HTML, SSL certificate,
+      RSS reader, exchange rates (on by default). Turn off to hide them. Private addresses are never fetched.
+  allow_lan_tools:
+    name: "[Optional] Home network tools (WoL, port check)"
+    description: >-
+      Wake-on-LAN and port checks that send packets inside your network (off by default). Turn on only if you need them.
+      They work from the sidebar only, never over the direct network port.
+  default_theme:
+    name: "[Optional] Default theme"
+    description: >-
+      Theme on first open. system follows the device's light/dark mode. A theme chosen inside the app on a device wins.
+  web_password:
+    name: "[Optional] Direct access password (network port)"
+    description: >-
+      Password asked when the app is opened directly on the network port below (default 28133) instead of the sidebar.
+      At least 8 characters, then restart the app; any user name works. Leave empty to keep direct access off.
+      HA features, WoL and port check are blocked over direct access. Plain HTTP does not encrypt the password,
+      so use it on your home network or a VPN, not the open internet.
+network:
+  8099/tcp: Web interface (Not required for Ingress, needs the direct access password)

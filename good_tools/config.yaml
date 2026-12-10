@@ -1,5 +1,5 @@
 name: "Good Tools"
-version: "1.7.0"
+version: "1.8.0"
 slug: "good_tools"
 image: "ghcr.io/redchupa/ha-good-tools"
 description: "Home Assistant에서 바로 사용하는 올인원 온라인 유틸리티 & 개발자 도구 모음"
@@ -16,6 +16,10 @@ ingress: true
 ingress_port: 8099
 panel_icon: mdi:toolbox-outline
 panel_title: "Good Tools"
+ports:
+  8099/tcp: 28133
+ports_description:
+  8099/tcp: "Web interface (Not required for Ingress)"
 options:
   ha_user_ids: []
   allow_template_eval: false
@@ -24,6 +28,7 @@ options:
   allow_network_tools: true
   allow_lan_tools: false
   default_theme: "system"
+  web_password: ""
 schema:
   ha_user_ids:
     - str
@@ -33,3 +38,4 @@ schema:
   allow_network_tools: bool
   allow_lan_tools: bool
   default_theme: list(system|light|dark|ha-blue|peach-cute|mint-cream|sakura|lavender|sunset|cyberpunk|mecha-bot|aurora|ocean|forest|rose-dark)
+  web_password: "password?"
