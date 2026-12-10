@@ -50,7 +50,7 @@ describe('direct web port', () => {
 
   it('keeps HA access and LAN tools sidebar-only', async () => {
     const h = { ...basic(PASSWORD), 'Content-Type': 'application/json', 'X-Remote-User-Id': 'a'.repeat(32) };
-    for (const [method, p] of [['GET', '/api/ha/capabilities'], ['POST', '/api/wol'], ['POST', '/api/port-check'], ['POST', '/api/ha/template']]) {
+    for (const [method, p] of [['GET', '/api/ha/capabilities'], ['POST', '/api/wol'], ['POST', '/api/port-check'], ['POST', '/api/ping'], ['POST', '/api/ha/template']]) {
       const res = await fetch(on.base + p, { method, headers: h, body: method === 'POST' ? '{}' : undefined });
       assert.equal(res.status, 403, p);
     }

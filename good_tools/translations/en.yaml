@@ -26,9 +26,9 @@ configuration:
       Tools where the app fetches from the internet for you: unshorten links, public IP/DNS lookup, page HTML, SSL certificate,
       RSS reader, exchange rates (on by default). Turn off to hide them. Private addresses are never fetched.
   allow_lan_tools:
-    name: "[Optional] Home network tools (WoL, port check)"
+    name: "[Optional] Home network tools (WoL, port check, ping)"
     description: >-
-      Wake-on-LAN and port checks that send packets inside your network (off by default). Turn on only if you need them.
+      Wake-on-LAN, port checks and ping that send packets inside your network (off by default). Turn on only if you need them.
       They work from the sidebar only, never over the direct network port.
   default_theme:
     name: "[Optional] Default theme"

@@ -16,7 +16,7 @@ export default function IpInfoTool() {
   const [loadingDns, setLoadingDns] = useState(false);
   const [dnsErr, setDnsErr] = useState('');
 
-  const [subIp, setSubIp] = useState('192.168.1.129');
+  const [subIp, setSubIp] = useState('192.168.1.10');
   const [prefix, setPrefix] = useState(24);
 
   const loadIp = async () => {

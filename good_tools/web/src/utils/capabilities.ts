@@ -31,6 +31,7 @@ export const TOOL_REQUIREMENTS: Record<string, { needs: Requirement; partial?: b
   'ssl-checker': [{ needs: 'network' }],
   'currency-calc': [{ needs: 'network', partial: true }],
   'lan-wol': [{ needs: 'lan' }],
+  ping: [{ needs: 'lan' }],
 };
 
 const REASONS: Record<Requirement, { ko: string; en: string }> = {
