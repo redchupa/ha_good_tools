@@ -113,13 +113,14 @@ try {
   await open('csv-json');
   const csv = page.locator('textarea').first();
   await csv.fill('이름,room\n거실,kitchen');
-  await page.getByTitle('언어 전환 (한국어 / English)').click();
+  await page.getByRole('button',{name:'언어 선택'}).click();
+  await page.getByRole('option',{name:/English/}).click();
   await page.getByText('CSV / TSV input (paste from a spreadsheet)').waitFor();
   assert.equal(await csv.inputValue(), '이름,room\n거실,kitchen');
   await csv.fill('a,a\n1,2');
   await page.getByText('Column names must be unique.').waitFor();
   await page.reload();
-  await page.getByTitle('Switch language (English / Korean)').waitFor();
+  await page.getByRole('button',{name:'Select language'}).waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   const ids = [...readFileSync('src/App.tsx', 'utf8').matchAll(/'([a-z0-9-]+)': lazy\(/g)].map(match => match[1]);
   assert.ok(ids.length >= 51);
@@ -144,7 +145,8 @@ try {
   await page.getByRole('alert').getByText('Lookups are temporarily limited. Try again in 37 seconds.').waitFor();
   await open('unit-date-calc');
   await page.getByText('Everyday unit conversions').waitFor();
-  await page.getByTitle('Switch language (English / Korean)').click();
+  await page.getByRole('button',{name:'Select language'}).click();
+  await page.getByRole('option',{name:/한국어/}).click();
   await page.getByText('생활 단위 빠른 변환').waitFor();
   console.log('PASS: language switch, user input preservation, English CSV errors, persistence and switching back');
   assert.deepEqual(errors,[]);
