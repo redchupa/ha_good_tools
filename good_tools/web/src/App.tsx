@@ -17,6 +17,7 @@ const TOOL_COMPONENTS: Record<string, React.LazyExoticComponent<React.ComponentT
   'ha-cron': lazy(() => import('./tools/HaCronTool')),
   'ha-jinja': lazy(() => import('./tools/HaJinjaTool')),
   'lan-wol': lazy(() => import('./tools/LanWolTool')),
+  'ping': lazy(() => import('./tools/PingTool')),
 
   // General Tools
   'currency-calc': lazy(() => import('./tools/CurrencyCalcTool')),

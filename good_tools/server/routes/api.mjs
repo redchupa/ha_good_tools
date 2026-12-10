@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import Parser from 'rss-parser';
 import * as cheerio from 'cheerio';
 import { resolvePublicTarget, requestPublic } from '../utils/ssrf.mjs';
-import { sendWakeOnLan, checkTcpPort, inspectSsl } from '../utils/lan.mjs';
+import { sendWakeOnLan, checkTcpPort, checkTcpPorts, pingHost, inspectSsl } from '../utils/lan.mjs';
 
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024; // 2MB
 const FETCH_TIMEOUT_MS = 10000;
@@ -54,7 +54,7 @@ export function createApiRouter({
   allowNetworkTools = true,
   allowLanTools = false,
   defaultTheme = 'system',
-  appVersion = '1.8.0',
+  appVersion = '1.9.0',
   createDnsResolver = () => new Resolver({ timeout: 1500, tries: 1 }),
   outbound: customOutbound,
 }) {
@@ -635,13 +635,26 @@ export function createApiRouter({
 
   // 9. LAN / Host TCP Port Check (LAN tools)
   router.post('/port-check', requireLanEnabled, boundedRoute(lanBudget, async (req, res) => {
-    const { host, port, timeoutMs = 2500 } = req.body || {};
+    const { host, port, ports, timeoutMs = 2500 } = req.body || {};
     try {
       const safeTimeout = Math.min(5000, Math.max(500, Number(timeoutMs) || 2500));
-      const result = await checkTcpPort(host, port, safeTimeout);
+      // `ports` (list or "22, 80, 8000-8010") checks many ports; `port` keeps the old single-port reply.
+      const result = ports !== undefined
+        ? await checkTcpPorts(host, ports, safeTimeout)
+        : await checkTcpPort(host, port, safeTimeout);
       res.json(result);
     } catch (err) {
       res.status(400).json({ error: err.message || '포트 점검 오류' });
+    }
+  }));
+
+  // 9-1. ICMP ping (LAN tools)
+  router.post('/ping', requireLanEnabled, boundedRoute(lanBudget, async (req, res) => {
+    const { host, count = 4 } = req.body || {};
+    try {
+      res.json(await pingHost(host, count));
+    } catch (err) {
+      res.status(400).json({ error: err.message || '핑 실패' });
     }
   }));
 

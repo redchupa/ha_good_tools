@@ -13,7 +13,7 @@ export const LOCKOUT_MS = 15 * 60 * 1000;
 const MAX_TRACKED = 4096;
 export const REALM = 'Basic realm="Direct access (password)", charset="UTF-8"';
 // Paths a direct (password) user may not use: HA access and LAN tools stay sidebar-only.
-export const DIRECT_BLOCKED = [/^\/api\/ha(\/|$)/, /^\/api\/wol\/?$/, /^\/api\/port-check\/?$/];
+export const DIRECT_BLOCKED = [/^\/api\/ha(\/|$)/, /^\/api\/wol\/?$/, /^\/api\/port-check\/?$/, /^\/api\/ping\/?$/];
 
 export const DISABLED_PAGE = `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

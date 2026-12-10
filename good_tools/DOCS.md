@@ -8,7 +8,7 @@ Home Assistant 사이드바에서 다양한 일상·HA 전용·개발자·피드
 |---|---|---|
 | `log_level` | `info` | 서버 로그 출력 수준 (`debug`, `info`, `warning`, `error`) |
 | `allow_network_tools` | `true` | 원주소 변환기, IP/DNS 조회, 원격 HTML 소스 보기, SSL 인증서 진단, RSS 리더 등 서버 프록시 기능 활성화 여부 |
-| `allow_lan_tools` | `false` | 내부 네트워크 TCP 포트 점검 및 Wake-on-LAN(WoL) 기능 활성화 여부 |
+| `allow_lan_tools` | `false` | 내부 네트워크 TCP 포트 점검(원하는 포트 목록·범위), 핑, Wake-on-LAN(WoL) 기능 활성화 여부 |
 | `default_theme` | `system` | 기본 테마 설정 (`system`, `light`, `dark` 등) |
 | `web_password` | (비움) | 네트워크 포트(기본 28133) 직접 접속 비밀번호, 8자 이상. 비우면 직접 접속 꺼짐 |
 
@@ -19,7 +19,7 @@ Home Assistant 사이드바에서 다양한 일상·HA 전용·개발자·피드
 3. 앱을 다시 시작하고 `http://<HA 주소>:28133` 을 엽니다. 브라우저 로그인 창에서 아이디는 아무거나, 비밀번호는 1번 값을 넣습니다.
 
 - 이 포트는 HA 로그인을 거치지 않습니다. 비밀번호를 비우면 직접 접속은 꺼진 채 안내 페이지만 보입니다.
-- HA 연동 도구(엔티티 검색·Jinja·알림)와 WoL·포트 점검은 직접 접속에서 막혀 있고 사이드바에서만 됩니다.
+- HA 연동 도구(엔티티 검색·Jinja·알림)와 WoL·포트 점검·핑은 직접 접속에서 막혀 있고 사이드바에서만 됩니다.
 - 같은 주소에서 10번 틀리면 15분 동안 막습니다.
 - 일반 HTTP라 비밀번호가 암호화되지 않습니다. 인터넷에 그대로 열지 말고 집 안 네트워크나 VPN(Tailscale 등), HTTPS 리버스 프록시를 거쳐 쓰세요.
 

@@ -1,4 +1,5 @@
 import {
+  Activity,
   AlignLeft,
   AppWindow,
   ArrowLeftRight,
@@ -55,6 +56,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 
 const icons: Record<string, LucideIcon> = {
+  Activity,
   AlignLeft,
   AppWindow,
   ArrowLeftRight,

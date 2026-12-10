@@ -22,6 +22,13 @@ const messages: Record<string, string> = {
   "포트는 1~65535 사이의 정수여야 합니다.": "Enter a whole-number port between 1 and 65535.",
   "올바른 호스트명 또는 IP 주소를 입력해 주세요.": "Enter a valid hostname or IP address.",
   "LAN의 사설 주소만 점검할 수 있습니다.": "Choose a private address on your LAN.",
+  "점검할 포트를 입력해 주세요.": "Enter the ports to check.",
+  "한 번에 최대 100개 포트까지 점검할 수 있습니다.": "Check at most 100 ports at once.",
+  "포트 점검 오류": "Port check failed.",
+  "핑을 보낼 수 없는 주소입니다.": "This address cannot be pinged.",
+  "호스트 이름을 찾을 수 없습니다.": "Could not resolve the host name.",
+  "이 시스템에서 ICMP 핑을 보낼 권한이 없습니다.": "This system does not allow sending ICMP pings.",
+  "핑 실패": "Ping failed.",
   "도메인을 입력해 주세요.": "Enter a domain.",
   "올바른 포트 번호가 아닙니다.": "Invalid port number.",
   "서버에서 TLS 인증서를 반환하지 않았습니다.": "The server did not return a TLS certificate.",
@@ -48,7 +55,6 @@ const messages: Record<string, string> = {
   "저장할 내용을 입력해 주세요.": "Enter a note before saving.",
   "한 항목당 최대 20,000자까지 저장할 수 있습니다.": "Each note can contain up to 20,000 characters.",
   "WoL 패킷 전송 실패": "Could not send the Wake-on-LAN packet.",
-  "포트 점검 오류": "Port check failed.",
   "SSL 진단 중 오류가 발생했습니다.": "Certificate check failed.",
   "올바른 URL 형식이 아닙니다.": "Invalid URL.",
   "http:// 또는 https:// 프로토콜만 허용됩니다.": "Only HTTP and HTTPS are supported.",
@@ -78,6 +84,7 @@ export function diagnosticText(text: string, lang: LangMode) {
     .replace(/^피드 서버 응답 오류 /, 'Feed server error ')
     .replace(/^도메인 DNS 조회에 실패했습니다: /, 'DNS lookup failed for ')
     .replace(/^도메인 주소를 확인할 수 없습니다: /, 'Could not resolve ')
+    .replace(/^포트 형식을 확인해 주세요: /, 'Check this port entry: ')
     .replace(/^응답 크기가 제한\((.*?)\)을 초과했습니다\.$/, 'The response exceeds $1.');
   return text;
 }
