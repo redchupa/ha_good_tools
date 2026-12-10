@@ -1,0 +1,40 @@
+name: Release
+
+# After a version bump reaches main (the image was already published, see release-guard.yml),
+# publish vX.Y.Z automatically with that version's CHANGELOG section as notes.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create release for app version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version: "\(.*\)"$/\1/p' good_tools/config.yaml)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v${version}"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$tag already released"; exit 0
+          fi
+          image=$(sed -n 's/^image: "\(.*\)"$/\1/p' good_tools/config.yaml)
+          docker manifest inspect "$image:$version" >/dev/null \
+            || { echo "::error::$image:$version is not published"; exit 1; }
+          {
+            echo "## 변경 사항"
+            awk -v v="## $version" '$0==v{f=1;next} /^## /{if(f)exit} f' good_tools/CHANGELOG.md \
+              | grep -v '^[[:space:]]*$' | grep -v -E '^- [A-Z][a-z]' || true
+          } > notes.md
+          cat notes.md
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$tag" --notes-file notes.md
